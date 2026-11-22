@@ -5,3 +5,7 @@ cmake-build-*/
 # Ignore test Sqlite databases
 *.sqlite
 data_dir/
+
+# local scripts
+getdb
+upd
