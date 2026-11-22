@@ -19,6 +19,7 @@ Remember, that plugin folders are case-sensitive.
 
 ### Features in development
 * Migration tool from previous plugin 
+* Data export / download
 * Dynamic tag creation from edit page
 * Search by tag
 * Download as a plaintext, markdown or pdf file

@@ -4,7 +4,7 @@ namespace Kanboard\Plugin\Notebook\Schema;
 
 use PDO;
 
-const VERSION = 1;
+const VERSION = 2;
 
 function version_1(PDO $pdo)
 {
@@ -41,4 +41,21 @@ function version_1(PDO $pdo)
             UNIQUE (tag_id, note_id)
         );'
     );
+}
+
+function version_2(PDO $pdo)
+{
+    $pdo->exec('
+        CREATE OR REPLACE FUNCTION set_notebook_modified_on()
+        RETURNS TRIGGER AS $$
+        BEGIN
+            NEW.modified_on := CURRENT_TIMESTAMP;
+            RETURN NEW;
+        END;
+        $$ LANGUAGE plpgsql;
+
+        CREATE TRIGGER notebook_set_modified_on
+        BEFORE UPDATE ON notebook
+        FOR EACH ROW
+        EXECUTE FUNCTION set_notebook_modified_on();');
 }

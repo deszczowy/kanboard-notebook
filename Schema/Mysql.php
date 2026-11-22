@@ -4,7 +4,7 @@ namespace Kanboard\Plugin\Notebook\Schema;
 
 use PDO;
 
-const VERSION = 1;
+const VERSION = 2;
 
 function version_1(PDO $pdo)
 {
@@ -41,4 +41,13 @@ function version_1(PDO $pdo)
             UNIQUE (tag_id, note_id)
         );'
     );
+}
+
+function version_2(PDO $pdo)
+{
+    $pdo->exec('
+        ALTER TABLE notebook
+        MODIFY modified_on TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+            ON UPDATE CURRENT_TIMESTAMP;
+    ');
 }

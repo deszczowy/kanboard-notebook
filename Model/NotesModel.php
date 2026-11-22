@@ -80,10 +80,8 @@ class NotesModel extends Base
                     'note_owner_type' => 'user',
                     'note_title' => $note['note_title'],
                     'note_content' => $note['note_content'],
-                    'created_on' => time(),
                     'created_by' => $userId,
-                    'modified_by' => $userId,
-                    'modified_on' => time()
+                    'modified_by' => $userId
                 ]
             );
         $this->noteTagModel->insertTagsForNote($newNoteId, $this->mapTagsArray($note['tags'], $userId));
@@ -101,8 +99,7 @@ class NotesModel extends Base
                 [
                     'note_title' => $note['note_title'],
                     'note_content' => $note['note_content'],
-                    'modified_by' => $userId,
-                    'modified_on' => time()
+                    'modified_by' => $userId
                 ]
             );
         $tagsUpdate = true;
