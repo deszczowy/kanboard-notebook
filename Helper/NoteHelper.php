@@ -29,9 +29,9 @@ class NoteHelper extends Base
         return $this->helper->form->textEditor('note_content', $values, $errors, array('tabindex' => 2, 'aria-label' => t('Description')));
     }
 
-    public function renderHiddenIdField($hiddenId)
+    public function renderHiddenIdField($field_name, $hiddenId)
     {
-        return '<input type="hidden" name="noteId" value="' . $hiddenId . '">';
+        return '<input type="hidden" name="' . $field_name . '" value="' . $hiddenId . '">';
     }
 
     public function renderTagField($user, array $tags = array())

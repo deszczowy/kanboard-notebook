@@ -51,16 +51,17 @@ class UserNotesAndTodosController extends BaseController
     public function showEditModal(array $values = array(), array $errors = array())
     {
         $noteId = $this->request->getIntegerParam('noteId');
+        $source = $this->request->getStringParam('call_source');
         $userId = $this->getUser()['id'];
         $editingNote = $this->notesModel->getNoteByIdForUser($noteId, $userId);
         $tagsArr = $this->noteTagModel->getTagsForNote($noteId);
         if (empty($values)) {
             $values = $editingNote;
+            $values['source'] = $source;
         }
         $this->response->html($this->helper->layout->app('Notebook:note_edit/edit', array(
             'values' => $values,
             'errors' => $errors,
-            'editingNote' => $editingNote,
             'tags' => $tagsArr,
         )));
     }
@@ -95,13 +96,21 @@ class UserNotesAndTodosController extends BaseController
         $values = $this->request->getValues();
         $userId = $this->getUser()['id'];
         if ($this->notesModel->saveNote($values, $userId)) {
-            $this->flash->success(t('Note created successfully.'));
+            $this->flash->success(t('Note saved successfully.'));
         } else {
-            $this->flash->failure(t('Unable to create a new note.'));
+            $this->flash->failure(t('Unable to save a note.'));
         }
 
         $redirect = $this->request->getStringParam('redirect') === '';
-        $this->response->redirect($this->helper->url->to('UserNotesAndTodosController', 'show', array('plugin' => 'Notebook'), $redirect));
+        $source = $values['source'];
+        if ($source == 'note')
+        {
+            $this->response->redirect($this->helper->url->to('UserNotesAndTodosController', 'showNote', array('plugin' => 'Notebook', 'noteId' => $values['noteId']), $redirect));
+        }
+        else
+        {
+            $this->response->redirect($this->helper->url->to('UserNotesAndTodosController', 'show', array('plugin' => 'Notebook'), $redirect));
+        }
     }
 
     /**
