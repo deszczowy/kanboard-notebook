@@ -60,6 +60,9 @@ class Plugin extends Base
             ),
             'Plugin\Notebook\Formatter' => array(
                 'NoteListFormatter'
+            ),
+            'Plugin\Notebook\Service' => array(
+                'DocumentService',
             )
         );
     }

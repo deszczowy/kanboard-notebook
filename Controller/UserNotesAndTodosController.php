@@ -176,4 +176,28 @@ class UserNotesAndTodosController extends BaseController
         );
 
     }
+
+    public function download()
+    {
+        $noteId = $this->request->getIntegerParam('noteId');
+        $userId = $this->getUser()['id'];
+        $note = $this->notesModel->getNoteByIdForUser($noteId, $userId);
+
+        if (empty($note)) {
+            throw new \Kanboard\Core\Controller\PageNotFoundException();
+        }
+
+        $tags = $this->noteTagModel->getTagsForNote($noteId);
+        $note['tags'] = $tags;
+
+        $content = $this->documentService->getTxtNote($note);
+        $filename = $this->documentService->getFileName($note);
+
+        header('Content-Type: text/plain; charset=utf-8');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Content-Length: ' . strlen($content));
+
+        echo $content;
+        exit;
+    }
 }
